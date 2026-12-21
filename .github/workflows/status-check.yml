@@ -6,10 +6,10 @@ on:
   workflow_dispatch:         # "Run workflow" button for manual tests
 
 permissions:
-  contents: write            # lets the job save the geocode cache back to the repo
+  contents: read             # read-only: the nightly sweep keeps the cache up to date
 
 concurrency:
-  group: repo-state          # never runs at the same time as the nightly sweep
+  group: status-check        # one check at a time; never waits on the nightly sweep
   cancel-in-progress: false
 
 jobs:
@@ -38,14 +38,3 @@ jobs:
               name = c.get("service") or c.get("app", "")
               print(f"  - {c['component']} {name}: {c['status']} {c.get('detail', '')}")
           PY
-
-      - name: Save cache if it changed
-        run: |
-          git config user.name "status-bot"
-          git config user.email "status-bot@users.noreply.github.com"
-          git add ssl_check_cache.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update geocode cache"
-            git pull --rebase
-            git push
-          fi
