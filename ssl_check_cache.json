@@ -1,0 +1,101 @@
+{
+  "https://gis.oregonmetro.gov/arcgis/rest/services/locators/RLIS_Locator_Pro/GeocodeServer|16550 SW Merlo Rd.": {
+    "point": {
+      "x": -13675387.464176655,
+      "y": 5701237.157740658
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:13:52Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/columbia/GeocodeServer|909 S Fairview Rd.": {
+    "point": {
+      "x": -10283959.110252723,
+      "y": 4713725.218270564
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:13:57Z"
+  },
+  "|300 W. Waugh St. Dalton": {
+    "point": {
+      "x": -9458842.175991835,
+      "y": 4133288.0138932406
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:13:57Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/crandall/GeocodeServer|2600 N. Hand Ave.": {
+    "point": {
+      "x": -9772407.365693811,
+      "y": 3621396.690195186
+    },
+    "score": 97.66,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:14:02Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/fayette/GeocodeServer|450 Park Place": {
+    "point": {
+      "x": -9404886.067680549,
+      "y": 4589245.378765643
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:14:02Z"
+  },
+  "|10319 Firmona Ave": {
+    "point": {
+      "x": -13175612.748407627,
+      "y": 4021051.683460284
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:14:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Newark/GeocodeServer|5715 Musick Ave.": {
+    "point": {
+      "x": -13584496.751573306,
+      "y": 4514976.51282266
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:14:07Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ShelbyCounty/GeocodeServer|160 S. Hollywood St.": {
+    "point": {
+      "x": -10016045.102938876,
+      "y": 4181583.323811074
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:14:07Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/widefield_co/GeocodeServer|445 Jersey Lane": {
+    "point": {
+      "x": -11656708.06557928,
+      "y": 4682412.881422116
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:14:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Fairfax/GeocodeServer|6714 Shirley Lane": {
+    "point": {
+      "x": -13239161.973801887,
+      "y": 4210705.948406161
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:14:12Z"
+  },
+  "|100 N University Dr. Fort Worth 76107": {
+    "point": {
+      "x": -10838138.237570075,
+      "y": 3863504.8952170983
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:14:13Z"
+  }
+}
