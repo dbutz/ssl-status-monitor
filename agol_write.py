@@ -42,6 +42,10 @@ PREFIX = {"Map service": "map", "School lookup": "lookup", "Web app": "web"}
 # Optional friendly names for services, e.g. {"ssl_TZ": "Region TZ"}
 DISPLAY_NAMES = {}
 OK = "operational"
+SEVERITY = {OK: 0, "degraded": 1, "outage": 2}
+SUMMARY_GROUP = "Summary"   # group_name for the overall and per-group summary rows
+BANNER = {0: "All systems operational", 1: "Some systems are degraded",
+          2: "Service disruption"}
 
 
 # ---------- REST helpers ----------
@@ -109,7 +113,9 @@ def sql_time(dt):
 # ---------- turning check results into components ----------
 
 def components(results):
-    """One record per component: map:ssl_TZ, lookup:ssl_TZ, web:ssl_TZ."""
+    """One record per component (map:ssl_TZ, lookup:ssl_TZ, web:ssl_TZ), plus
+    summary rows the dashboard reads directly: one per group (group:<name>)
+    and one overall (overall:all), each carrying the worst status inside it."""
     out = {}
     for c in results["checks"]:
         if c["component"] not in GROUPS or not c.get("service"):
@@ -117,15 +123,37 @@ def components(results):
         cid = f"{PREFIX[c['component']]}:{c['service']}"
         prev = out.get(cid)
         # if a service has more than one check of a kind, keep the worst
-        rank = {OK: 0, "degraded": 1, "outage": 2}
-        if prev and rank.get(prev["status"], 2) >= rank.get(c["status"], 2):
+        if prev and SEVERITY.get(prev["status"], 2) >= SEVERITY.get(c["status"], 2):
             continue
         out[cid] = {"component_id": cid,
                     "group_name": GROUPS[c["component"]],
                     "display_name": DISPLAY_NAMES.get(c["service"], c["service"]),
-                    "status": c["status"], "ms": c.get("ms"),
-                    "detail": (c.get("detail") or "")[:255]}
+                    "status": c["status"], "severity": SEVERITY.get(c["status"], 2),
+                    "ms": c.get("ms"), "detail": (c.get("detail") or "")[:255]}
+    if not out:
+        return out
+
+    def summary(cid, name, members):
+        worst = max(m["severity"] for m in members)
+        affected = sum(1 for m in members if m["severity"] > 0)
+        status = next(k for k, v in SEVERITY.items() if v == worst)
+        return {"component_id": cid, "group_name": SUMMARY_GROUP, "display_name": name,
+                "status": status, "severity": worst, "ms": None,
+                "detail": f"{affected} of {len(members)} components affected"}
+
+    members = list(out.values())
+    for group in GROUPS.values():
+        in_group = [m for m in members if m["group_name"] == group]
+        if in_group:
+            out[f"group:{group}"] = summary(f"group:{group}", group, in_group)
+    overall = summary("overall:all", "", members)
+    overall["display_name"] = BANNER[overall["severity"]]
+    out["overall:all"] = overall
     return out
+
+
+def is_summary(cid):
+    return cid.startswith(("group:", "overall:"))
 
 
 # ---------- the four tables ----------
@@ -138,6 +166,7 @@ def update_current(url, token, comps, now):
         previous[cid] = old["status"] if old else None
         row = {"component_id": cid, "group_name": c["group_name"],
                "display_name": c["display_name"], "status": c["status"],
+               "severity": c["severity"],
                "last_ms": c["ms"], "last_checked": ts(now), "detail": c["detail"]}
         if old is None or old["status"] != c["status"]:
             row["status_since"] = ts(now)
@@ -154,6 +183,8 @@ def update_incidents(url, token, comps, previous, now):
     open_rows = {r["component_id"]: r for r in query(url, token, "ended IS NULL")}
     adds, updates = [], []
     for cid, c in comps.items():
+        if is_summary(cid):
+            continue  # incidents are recorded per component only
         inc = open_rows.get(cid)
         bad_now = c["status"] != OK
         bad_before = previous.get(cid) not in (None, OK)
@@ -204,8 +235,8 @@ def update_daily(url, token, comps, now):
 
 def update_response_times(url, token, comps, now):
     by_group = {}
-    for c in comps.values():
-        if c["ms"] is not None:
+    for cid, c in comps.items():
+        if c["ms"] is not None and not is_summary(cid):
             by_group.setdefault(c["group_name"], []).append(c["ms"])
     adds = [{"checked_at": ts(now), "group_name": g,
              "avg_ms": round(sum(v) / len(v)), "max_ms": max(v)}
@@ -231,7 +262,7 @@ def main(status_file):
     update_daily(tables["daily_uptime"], token, comps, now)
     update_response_times(tables["response_times"], token, comps, now)
 
-    bad = [cid for cid, c in comps.items() if c["status"] != OK]
+    bad = [cid for cid, c in comps.items() if c["status"] != OK and not is_summary(cid)]
     print(f"Wrote {len(comps)} components; not operational: {bad or 'none'}; "
           f"incidents opened: {len(opened)}, updated/closed: {len(changed)}")
 
