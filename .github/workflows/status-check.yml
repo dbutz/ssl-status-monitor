@@ -1,21 +1,27 @@
 name: Status check
 
+# GitHub often runs scheduled workflows late or skips them, so instead of one
+# check per scheduled run, each run checks every 5 minutes for about an hour.
+# A new run is scheduled every 15 minutes; the concurrency rule below means it
+# waits and starts the moment the current one finishes, so checks continue
+# back to back even when GitHub's schedule is late.
+
 on:
   schedule:
-    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may start runs a few minutes late)
-  workflow_dispatch:         # "Run workflow" button for manual tests
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: read             # read-only: the nightly sweep keeps the cache up to date
+  contents: read
 
 concurrency:
-  group: status-check        # one check at a time; never waits on the nightly sweep
+  group: status-check
   cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -23,24 +29,31 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run status check
-        run: |
-          python ssl_check.py > status.json
-          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          r = json.load(open("status.json"))
-          icon = {"operational": "🟢", "degraded": "🟡", "outage": "🔴"}
-          print(f"### Status at {r['checkedAt']}")
-          for comp, st in r["summary"].items():
-              print(f"- {icon.get(st, '⚪')} **{comp}**: {st}")
-          bad = [c for c in r["checks"] if c["status"] in ("degraded", "outage")]
-          for c in bad:
-              name = c.get("service") or c.get("app", "")
-              print(f"  - {c['component']} {name}: {c['status']} {c.get('detail', '')}")
-          PY
-
-      - name: Write results to ArcGIS Online
+      - name: Check every 5 minutes for an hour
         env:
           AGOL_USERNAME: ${{ secrets.AGOL_USERNAME }}
           AGOL_PASSWORD: ${{ secrets.AGOL_PASSWORD }}
-        run: python agol_write.py status.json
+          ROUNDS: "12"
+          INTERVAL: "300"
+        run: |
+          for i in $(seq 1 "$ROUNDS"); do
+            start=$(date +%s)
+            echo "=== Round $i of $ROUNDS at $(date -u +%H:%M:%S) UTC ==="
+            if python ssl_check.py > status.json; then
+              python agol_write.py status.json || echo "::warning::Write to ArcGIS Online failed in round $i"
+              python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("status.json"))
+          icon = {"operational": "🟢", "degraded": "🟡", "outage": "🔴"}
+          line = "  ".join(f"{icon.get(s, '⚪')} {c}" for c, s in r["summary"].items())
+          print(f"- {r['checkedAt']}: {line}")
+          PY
+            else
+              echo "::warning::Status check itself failed in round $i"
+            fi
+            # wait out the rest of the 5 minutes (skip the wait after the last round)
+            if [ "$i" -lt "$ROUNDS" ]; then
+              elapsed=$(( $(date +%s) - start ))
+              [ "$elapsed" -lt "$INTERVAL" ] && sleep $(( INTERVAL - elapsed ))
+            fi
+          done
