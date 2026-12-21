@@ -38,3 +38,9 @@ jobs:
               name = c.get("service") or c.get("app", "")
               print(f"  - {c['component']} {name}: {c['status']} {c.get('detail', '')}")
           PY
+
+      - name: Write results to ArcGIS Online
+        env:
+          AGOL_USERNAME: ${{ secrets.AGOL_USERNAME }}
+          AGOL_PASSWORD: ${{ secrets.AGOL_PASSWORD }}
+        run: python agol_write.py status.json
