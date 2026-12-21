@@ -1,0 +1,28 @@
+{
+  "status": {
+    "itemId": "a5f39c4ae072450387bb8320be96136c",
+    "viewItemId": "d033c4f701b6464ea9ed74bb56a16e7e",
+    "tables": {
+      "current_status": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status/FeatureServer/0",
+      "daily_uptime": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status/FeatureServer/1",
+      "response_times": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status/FeatureServer/2",
+      "incidents": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status/FeatureServer/3"
+    },
+    "publicTables": {
+      "current_status": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/0",
+      "daily_uptime": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/1",
+      "response_times": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/2",
+      "incidents": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/3"
+    }
+  },
+  "messages": {
+    "itemId": "6e44b838487242339fcf97c323c63387",
+    "viewItemId": "1e495454722c42d9b3a1c88d6e098449",
+    "tables": {
+      "status_messages": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Messages/FeatureServer/0"
+    },
+    "publicTables": {
+      "status_messages": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Messages_Public/FeatureServer/0"
+    }
+  }
+}

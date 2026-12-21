@@ -1,0 +1,240 @@
+"""
+Write a status check run to the ArcGIS Online status tables.
+
+Usage (after ssl_check.py):
+    python ssl_check.py > status.json
+    python agol_write.py status.json
+
+Needs environment variables AGOL_USERNAME and AGOL_PASSWORD (GitHub secrets),
+and ssl_status_agol.json (table URLs from setup_agol.py) next to this script.
+Standard library only.
+
+What it does each run:
+  current_status   upsert one row per component; status_since resets on change
+  daily_uptime     add this run to today's counts (Pacific day), keep 92 days
+  response_times   one row per group with avg/max ms, keep 7 days
+  incidents        open when a component is non-operational on two runs in a
+                   row (filters one-off blips); close when it recovers
+"""
+
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG = os.path.join(HERE, "ssl_status_agol.json")
+TOKEN_URL = "https://www.arcgis.com/sharing/rest/generateToken"
+REFERER = "https://www.arcgis.com"
+LOCAL_TZ = ZoneInfo("America/Los_Angeles")   # "today" for the daily uptime bars
+KEEP_RESPONSE_DAYS = 7
+KEEP_UPTIME_DAYS = 92
+
+# Public-facing group names and the check components they come from
+GROUPS = {"Map service": "Maps and boundaries",
+          "School lookup": "School lookup",
+          "Web app": "Web app"}
+PREFIX = {"Map service": "map", "School lookup": "lookup", "Web app": "web"}
+# Optional friendly names for services, e.g. {"ssl_TZ": "Region TZ"}
+DISPLAY_NAMES = {}
+OK = "operational"
+
+
+# ---------- REST helpers ----------
+
+def post(url, params):
+    data = urllib.parse.urlencode({**params, "f": "json"}).encode()
+    req = urllib.request.Request(url, data=data, headers={"Referer": REFERER,
+                                                          "User-Agent": "SSL-StatusCheck"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        out = json.loads(resp.read().decode("utf-8"))
+    if isinstance(out, dict) and "error" in out:
+        raise RuntimeError(f"{url}: {out['error'].get('message')} {out['error'].get('details', '')}")
+    return out
+
+
+def get_token():
+    user, pw = os.environ.get("AGOL_USERNAME"), os.environ.get("AGOL_PASSWORD")
+    if not user or not pw:
+        sys.exit("AGOL_USERNAME and AGOL_PASSWORD must be set.")
+    out = post(TOKEN_URL, {"username": user, "password": pw, "client": "referer",
+                           "referer": REFERER, "expiration": 30})
+    return out["token"]
+
+
+def query(url, token, where="1=1"):
+    rows, offset = [], 0
+    while True:
+        out = post(f"{url}/query", {"where": where, "outFields": "*", "token": token,
+                                    "resultOffset": offset, "resultRecordCount": 2000})
+        feats = out.get("features", [])
+        rows += [f["attributes"] for f in feats]
+        if not out.get("exceededTransferLimit"):
+            return rows
+        offset += len(feats)
+
+
+def apply_edits(url, token, adds=None, updates=None):
+    params = {"token": token, "rollbackOnFailure": "true"}
+    if adds:
+        params["adds"] = json.dumps([{"attributes": a} for a in adds])
+    if updates:
+        params["updates"] = json.dumps([{"attributes": u} for u in updates])
+    if not adds and not updates:
+        return
+    out = post(f"{url}/applyEdits", params)
+    failed = [r for key in ("addResults", "updateResults") for r in out.get(key, [])
+              if not r.get("success")]
+    if failed:
+        raise RuntimeError(f"applyEdits failed on {url}: {failed[:3]}")
+
+
+def delete_where(url, token, where):
+    post(f"{url}/deleteFeatures", {"where": where, "token": token})
+
+
+def ts(dt):
+    """datetime -> epoch milliseconds (how ArcGIS stores dates)"""
+    return int(dt.timestamp() * 1000)
+
+
+def sql_time(dt):
+    return dt.astimezone(timezone.utc).strftime("timestamp '%Y-%m-%d %H:%M:%S'")
+
+
+# ---------- turning check results into components ----------
+
+def components(results):
+    """One record per component: map:ssl_TZ, lookup:ssl_TZ, web:ssl_TZ."""
+    out = {}
+    for c in results["checks"]:
+        if c["component"] not in GROUPS or not c.get("service"):
+            continue
+        cid = f"{PREFIX[c['component']]}:{c['service']}"
+        prev = out.get(cid)
+        # if a service has more than one check of a kind, keep the worst
+        rank = {OK: 0, "degraded": 1, "outage": 2}
+        if prev and rank.get(prev["status"], 2) >= rank.get(c["status"], 2):
+            continue
+        out[cid] = {"component_id": cid,
+                    "group_name": GROUPS[c["component"]],
+                    "display_name": DISPLAY_NAMES.get(c["service"], c["service"]),
+                    "status": c["status"], "ms": c.get("ms"),
+                    "detail": (c.get("detail") or "")[:255]}
+    return out
+
+
+# ---------- the four tables ----------
+
+def update_current(url, token, comps, now):
+    existing = {r["component_id"]: r for r in query(url, token)}
+    adds, updates, previous = [], [], {}
+    for cid, c in comps.items():
+        old = existing.get(cid)
+        previous[cid] = old["status"] if old else None
+        row = {"component_id": cid, "group_name": c["group_name"],
+               "display_name": c["display_name"], "status": c["status"],
+               "last_ms": c["ms"], "last_checked": ts(now), "detail": c["detail"]}
+        if old is None or old["status"] != c["status"]:
+            row["status_since"] = ts(now)
+        if old is None:
+            adds.append(row)
+        else:
+            row["OBJECTID"] = old["OBJECTID"]
+            updates.append(row)
+    apply_edits(url, token, adds, updates)
+    return previous
+
+
+def update_incidents(url, token, comps, previous, now):
+    open_rows = {r["component_id"]: r for r in query(url, token, "ended IS NULL")}
+    adds, updates = [], []
+    for cid, c in comps.items():
+        inc = open_rows.get(cid)
+        bad_now = c["status"] != OK
+        bad_before = previous.get(cid) not in (None, OK)
+        if bad_now and bad_before and inc is None:
+            adds.append({"component_id": cid, "group_name": c["group_name"],
+                         "display_name": c["display_name"], "status": c["status"],
+                         "started": ts(now - timedelta(minutes=5)), "detail": c["detail"]})
+        elif bad_now and inc and c["status"] == "outage" and inc["status"] != "outage":
+            updates.append({"OBJECTID": inc["OBJECTID"], "status": "outage",
+                            "detail": c["detail"]})
+        elif not bad_now and inc:
+            minutes = round((ts(now) - inc["started"]) / 60000, 1)
+            updates.append({"OBJECTID": inc["OBJECTID"], "ended": ts(now),
+                            "duration_min": minutes})
+    apply_edits(url, token, adds, updates)
+    return adds, updates
+
+
+def update_daily(url, token, comps, now):
+    local = now.astimezone(LOCAL_TZ)
+    day = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    day_ms = ts(day)
+    rows = query(url, token, f"day = {sql_time(day)}")
+    existing = {r["component_id"]: r for r in rows}
+    adds, updates = [], []
+    for cid, c in comps.items():
+        old = existing.get(cid) or {"checks": 0, OK: 0, "degraded": 0, "outage": 0,
+                                    "avg_ms": None}
+        n = (old["checks"] or 0) + 1
+        counts = {k: (old.get(k) or 0) + (1 if c["status"] == k else 0)
+                  for k in (OK, "degraded", "outage")}
+        avg = old.get("avg_ms")
+        if c["ms"] is not None:
+            avg = c["ms"] if avg is None else round((avg * (n - 1) + c["ms"]) / n)
+        row = {"day": day_ms, "component_id": cid, "group_name": c["group_name"],
+               "display_name": c["display_name"], "checks": n, **counts,
+               # degraded is slow but working, so it counts as "up"
+               "uptime_pct": round(100 * (counts[OK] + counts["degraded"]) / n, 2),
+               "avg_ms": avg}
+        if cid in existing:
+            row["OBJECTID"] = existing[cid]["OBJECTID"]
+            updates.append(row)
+        else:
+            adds.append(row)
+    apply_edits(url, token, adds, updates)
+    delete_where(url, token, f"day < {sql_time(day - timedelta(days=KEEP_UPTIME_DAYS))}")
+
+
+def update_response_times(url, token, comps, now):
+    by_group = {}
+    for c in comps.values():
+        if c["ms"] is not None:
+            by_group.setdefault(c["group_name"], []).append(c["ms"])
+    adds = [{"checked_at": ts(now), "group_name": g,
+             "avg_ms": round(sum(v) / len(v)), "max_ms": max(v)}
+            for g, v in by_group.items()]
+    apply_edits(url, token, adds)
+    delete_where(url, token,
+                 f"checked_at < {sql_time(now - timedelta(days=KEEP_RESPONSE_DAYS))}")
+
+
+def main(status_file):
+    with open(status_file, encoding="utf-8") as f:
+        results = json.load(f)
+    with open(CONFIG, encoding="utf-8") as f:
+        tables = json.load(f)["status"]["tables"]
+    comps = components(results)
+    if not comps:
+        sys.exit("No components found in the check results.")
+    now = datetime.now(timezone.utc)
+    token = get_token()
+
+    previous = update_current(tables["current_status"], token, comps, now)
+    opened, changed = update_incidents(tables["incidents"], token, comps, previous, now)
+    update_daily(tables["daily_uptime"], token, comps, now)
+    update_response_times(tables["response_times"], token, comps, now)
+
+    bad = [cid for cid, c in comps.items() if c["status"] != OK]
+    print(f"Wrote {len(comps)} components; not operational: {bad or 'none'}; "
+          f"incidents opened: {len(opened)}, updated/closed: {len(changed)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "status.json")

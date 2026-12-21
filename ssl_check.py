@@ -197,7 +197,7 @@ def geocode_local(locator_url, address):
     cands = data.get("candidates") or []
     if not cands:
         raise RuntimeError(f"no local match for '{address}'")
-    return cands[0]["location"], cands[0].get("score"), ms
+    return cands[0]["location"], cands[0].get("score"), ms, cands[0].get("address")
 
 
 def geocode_world(w, app_url, address):
@@ -212,7 +212,7 @@ def geocode_world(w, app_url, address):
     cands = data.get("candidates") or []
     if not cands:
         raise RuntimeError(f"no World Geocoder match for '{address}'")
-    return cands[0]["location"], cands[0].get("score"), ms
+    return cands[0]["location"], cands[0].get("score"), ms, cands[0].get("address")
 
 
 def geocode(w, app_url):
@@ -222,13 +222,13 @@ def geocode(w, app_url):
     local_err = None
     if w.get("locatorURL"):
         try:
-            pt, score, ms = geocode_local(w["locatorURL"], address)
-            return pt, score, ms, "local"
+            pt, score, ms, matched = geocode_local(w["locatorURL"], address)
+            return pt, score, ms, "local", matched
         except Exception as e:
             local_err = str(e)
     try:
-        pt, score, ms = geocode_world(w, app_url, address)
-        return pt, score, ms, "world"
+        pt, score, ms, matched = geocode_world(w, app_url, address)
+        return pt, score, ms, "world", matched
     except Exception as e:
         raise RuntimeError(f"{local_err or 'no local locator'}; {e}")
 
@@ -254,12 +254,14 @@ def cached_point(cache, w, app_url):
     key = f"{w['locatorURL']}|{w['sampleAddress']}"
     if key in cache:
         hit = cache[key]
-        return hit["point"], {"geocode": "cached", "geocoder": hit.get("source", "local")}
-    point, score, ms, source = geocode(w, app_url)
+        return hit["point"], {"geocode": "cached", "geocoder": hit.get("source", "local"),
+                              "matchedAddress": hit.get("matched")}
+    point, score, ms, source, matched = geocode(w, app_url)
     cache[key] = {"point": {"x": point["x"], "y": point["y"]}, "score": score,
-                  "source": source,
+                  "source": source, "matched": matched,
                   "geocodedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     return cache[key]["point"], {"geocode": "fresh", "geocoder": source,
+                                 "matchedAddress": matched,
                                  "geocodeScore": score, "geocodeMs": ms}
 
 
@@ -436,7 +438,11 @@ def check(app_urls=None):
         if not reps:
             raise SystemExit("No app URL given and no representatives.json yet - run sweep.py first.")
         for service, rep in sorted(reps.items()):
-            results["checks"].extend(check_app(rep["app"], cache, {rep["widgetId"]}))
+            for e in check_app(rep["app"], cache, {rep["widgetId"]}):
+                e.setdefault("service", service)   # tag web app checks with their service
+                if e.get("service") is None:
+                    e["service"] = service
+                results["checks"].append(e)
     save_cache(cache)
 
     # Every ssl_ map service
