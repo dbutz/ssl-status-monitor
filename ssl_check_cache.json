@@ -97,5 +97,1661 @@
     "score": 100,
     "source": "world",
     "geocodedAt": "2026-12-21T18:14:13Z"
+  },
+  "|1212 Pleasant Hill Rd, Lafayette, CA": {
+    "point": {
+      "x": -13592092.115217775,
+      "y": 4566139.590662937
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:16:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/aguafria/GeocodeServer|1481 N Eliseo Felix Jr Way": {
+    "point": {
+      "x": -12505188.816855019,
+      "y": 3955514.50657441
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:16:29Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/alamedaCounty/GeocodeServer|2060 Challenger Dr.": {
+    "point": {
+      "x": -13611032.399647439,
+      "y": 4548689.545418262
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:16:37Z"
+  },
+  "|1340 Braddock Place": {
+    "point": {
+      "x": -8577357.367742853,
+      "y": 4695321.881989674
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:16:39Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/altaloma/GeocodeServer|9390 Base Line Rd.": {
+    "point": {
+      "x": -13091191.987818321,
+      "y": 4045260.38170182
+    },
+    "score": 94.89,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:16:45Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/alvord/GeocodeServer|3350 Fillmore St.": {
+    "point": {
+      "x": -13077508.373371031,
+      "y": 4014380.945684102
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:16:51Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/applevalley/GeocodeServer|12555 Navajo Rd, Apple Valley, CA 92308": {
+    "point": {
+      "x": -13051345.024540303,
+      "y": 4093344.1451356392
+    },
+    "score": 77.35,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:16:57Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Atascadero/GeocodeServer|5601 West Mall": {
+    "point": {
+      "x": -13432372.146231981,
+      "y": 4230977.156060582
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:02Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/athens/GeocodeServer|104 Hawn St.": {
+    "point": {
+      "x": -10670959.562593408,
+      "y": 3790142.9863801515
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Atwater/GeocodeServer|2201 Heller Ave.": {
+    "point": {
+      "x": -13427214.727898084,
+      "y": 4488388.997735368
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:13Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/avondale/GeocodeServer|295 W Western Ave": {
+    "point": {
+      "x": -12507002.162186796,
+      "y": 3953165.74878468
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:19Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/azusa/GeocodeServer|546 S. Citrus Ave.": {
+    "point": {
+      "x": -13123425.527195957,
+      "y": 4046462.733889535
+    },
+    "score": 92.78,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/baldwin/GeocodeServer|2600 N Hand Ave.": {
+    "point": {
+      "x": -9772485.786085926,
+      "y": 3621330.247228448
+    },
+    "score": 94.05,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:29Z"
+  },
+  "|161 W Williams St, Banning": {
+    "point": {
+      "x": -13010855.103857957,
+      "y": 4019091.322589559
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:17:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/barrington220/GeocodeServer|310 E James St.": {
+    "point": {
+      "x": -9811018.733945694,
+      "y": 5184837.566142303
+    },
+    "score": 93.6,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:36Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/barstow/GeocodeServer|551 S Avenue H": {
+    "point": {
+      "x": -13029662.676114576,
+      "y": 4148985.395889346
+    },
+    "score": 97.56,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:41Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/beaumont/GeocodeServer|38755 Brookside Ave.": {
+    "point": {
+      "x": -13022840.540297111,
+      "y": 4023538.1612601373
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:47Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Bethlehem/GeocodeServer|1516 Sycamore St.": {
+    "point": {
+      "x": -8389092.597246109,
+      "y": 4958500.583116894
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:17:55Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/bonita/GeocodeServer|400 N Walnut Ave.": {
+    "point": {
+      "x": -13113617.96715557,
+      "y": 4043748.907484041
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:01Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/bonsall/GeocodeServer|31505 Old River Rd": {
+    "point": {
+      "x": -13048901.323647743,
+      "y": 3933489.9644435807
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:07Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/brownsville/GeocodeServer|1701 Stanford Ave.": {
+    "point": {
+      "x": -10853247.05252681,
+      "y": 2990064.5043482343
+    },
+    "score": 95.89,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:12Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/buckeye/GeocodeServer|1000 E. Narramore": {
+    "point": {
+      "x": -12532291.56462388,
+      "y": 3945150.6982731377
+    },
+    "score": 97.59,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/cajonvalley_pro/GeocodeServer|750 E Main St.": {
+    "point": {
+      "x": -13019154.640637457,
+      "y": 3868220.627192428
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:24Z"
+  },
+  "|1888 Montgomery Ave., Cardiff by the Sea 92007": {
+    "point": {
+      "x": -13055982.538191333,
+      "y": 3898612.227790582
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:18:25Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/carmelclay/GeocodeServer|300 S. Guilford Rd.": {
+    "point": {
+      "x": -9589326.322598845,
+      "y": 4862299.989195746
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:30Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/carsoncity/GeocodeServer|1402 W King St.": {
+    "point": {
+      "x": -13333666.878149588,
+      "y": 4745329.30281262
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:36Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/LA_County/GeocodeServer|30455 Park Vista Dr.": {
+    "point": {
+      "x": -13205879.218847232,
+      "y": 4092281.728399777
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:38Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Chaffey/GeocodeServer|211 West Fifth Street": {
+    "point": {
+      "x": -13097151.142799463,
+      "y": 4039687.4374001124
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:44Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/channelview/GeocodeServer|828 Sheldon Road": {
+    "point": {
+      "x": -10588914.45816077,
+      "y": 3476822.576535675
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:49Z"
+  },
+  "|12414 S. Andrus Rd.": {
+    "point": {
+      "x": -13085285.846799146,
+      "y": 6031184.239293895
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:18:51Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/chino/GeocodeServer|5130 Riverside Dr.": {
+    "point": {
+      "x": -13101401.099524884,
+      "y": 4031414.1123286975
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:18:57Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/chulavista/GeocodeServer|84 East J St, Chula Vista, CA 91910": {
+    "point": {
+      "x": -13030833.057688123,
+      "y": 3846433.36544921
+    },
+    "score": 93.79,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/claremont/GeocodeServer|170 W San Jose Ave": {
+    "point": {
+      "x": -13104143.804266714,
+      "y": 4039966.6496800045
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/clint/GeocodeServer|14521 Horizon Blvd.": {
+    "point": {
+      "x": -11820430.10596192,
+      "y": 3721856.4992135074
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:19:14Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/cloverpark/GeocodeServer|10903 Gravelly Lake Drive": {
+    "point": {
+      "x": -13638814.470808718,
+      "y": 5968063.391613448
+    },
+    "score": 99.06,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:20Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/coachella/GeocodeServer|86150 66th Ave.": {
+    "point": {
+      "x": -12931205.508081581,
+      "y": 3971346.9218744035
+    },
+    "score": 95.36,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:26Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/SanBernardinoCnty_Streets/GeocodeServer|1212 Valencia Dr.": {
+    "point": {
+      "x": -13061519.91764883,
+      "y": 4039511.170738426
+    },
+    "score": 99.06,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/CorpusChristi/GeocodeServer|801 Leopard St. Corpus Christi, TX": {
+    "point": {
+      "x": -10842407.971529622,
+      "y": 3223284.8470180635
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:19:35Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/covinavalley/GeocodeServer|519 E. Badillo St.": {
+    "point": {
+      "x": -13124504.846375914,
+      "y": 4040474.9371567033
+    },
+    "score": 92.78,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:40Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/TarrantCounty2025/GeocodeServer|512 PEACH ST, CROWLEY": {
+    "point": {
+      "x": -10838630.666506788,
+      "y": 3839244.2852495397
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:43Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/davis/GeocodeServer|526 B Street": {
+    "point": {
+      "x": -13552601.70367999,
+      "y": 4657029.08943054
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:53Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/delano/GeocodeServer|1405 12th Ave.": {
+    "point": {
+      "x": -13273695.116617557,
+      "y": 4269443.931995958
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:19:58Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/DelMar/GeocodeServer|11232 El Camino Real, 92130-2657": {
+    "point": {
+      "x": -13050200.756063772,
+      "y": 3885126.0168208205
+    },
+    "score": 97.69,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/derry/GeocodeServer|18 South Main St.": {
+    "point": {
+      "x": -7938028.246941541,
+      "y": 5295046.014935761
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:11Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/dinuba/GeocodeServer|1150 N. Hayes Ave.": {
+    "point": {
+      "x": -13289477.5951351,
+      "y": 4377201.195807331
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:17Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/dothan/GeocodeServer|1665 Honeysuckle Road": {
+    "point": {
+      "x": -9510491.24146833,
+      "y": 3659386.244585574
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/duarte/GeocodeServer|1565 E Central Ave": {
+    "point": {
+      "x": -13132567.432970671,
+      "y": 4047089.9654527744
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:29Z"
+  },
+  "|45006 30th Street E": {
+    "point": {
+      "x": -13143826.234763427,
+      "y": 4123439.916048566
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:20:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/eastwhittiercity/GeocodeServer|14535 E. Whittier Blvd": {
+    "point": {
+      "x": -13137299.164144242,
+      "y": 4022464.4151695143
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:36Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ElkGrove/GeocodeServer|7850 Deer Creek Dr.": {
+    "point": {
+      "x": -13520413.951216038,
+      "y": 4646374.01689866
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:41Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/elko/GeocodeServer|850 Elm St.": {
+    "point": {
+      "x": -12887097.942841986,
+      "y": 4988790.426686608
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:48Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ElMonteCitySD/GeocodeServer|4300 Esto Ave.": {
+    "point": {
+      "x": -13140121.579440577,
+      "y": 4040001.9468966434
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:56Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/elmonte/GeocodeServer|3537 Johnson Ave. ": {
+    "point": {
+      "x": -13139114.043530108,
+      "y": 4038443.1526308097
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:20:58Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/sandiego/GeocodeServer|101 S. Rancho Santa Fe Rd.": {
+    "point": {
+      "x": -13050867.658148758,
+      "y": 3900228.685710966
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:04Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/escondido/GeocodeServer|302 N Midway Dr.": {
+    "point": {
+      "x": -13029969.072937826,
+      "y": 3913438.674156709
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:06Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/escondido/GeocodeServer|933 Farr Ave": {
+    "point": {
+      "x": -13032985.41504967,
+      "y": 3913662.101542468
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/everman/GeocodeServer|608 Townley Dr. Everman": {
+    "point": {
+      "x": -10830251.199623335,
+      "y": 3845053.453361809
+    },
+    "score": 77.89,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:13Z"
+  },
+  "|1600 Yucatan Way": {
+    "point": {
+      "x": -13052823.128366044,
+      "y": 3943638.874986558
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:16Z"
+  },
+  "|2234 South Stage Coach Lane": {
+    "point": {
+      "x": -13050705.276116787,
+      "y": 3942068.580769681
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/flagler/GeocodeServer|1769 E. Moody Blvd.": {
+    "point": {
+      "x": -9044228.88921449,
+      "y": 3435852.9801245215
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/fontana/GeocodeServer|9680 Citrus Ave.": {
+    "point": {
+      "x": -13074965.962781062,
+      "y": 4039292.4075100706
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/FranklinMcKinley/GeocodeServer|645 Wool Creek Drive": {
+    "point": {
+      "x": -13564318.025174553,
+      "y": 4482946.680108279
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:38Z"
+  },
+  "|7311 Rosedale Hwy.": {
+    "point": {
+      "x": -13256336.632507643,
+      "y": 4216060.132284737
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:40Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/gardengrove/GeocodeServer|10331 Stanford Ave": {
+    "point": {
+      "x": -13130377.33913348,
+      "y": 3999060.454964962
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:46Z"
+  },
+  "|2730 Del Mar Ave, Rosemead": {
+    "point": {
+      "x": -13146764.172058739,
+      "y": 4037050.9376027165
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:47Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/GlendaleESD/GeocodeServer|7301 N 58th Ave, Glendale": {
+    "point": {
+      "x": -12488184.386591919,
+      "y": 3967758.5192270745
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:21:49Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/greeley/GeocodeServer|1025 Ninth Ave.": {
+    "point": {
+      "x": -11654372.89677383,
+      "y": 4927377.610086787
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:21:56Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/greenfield/GeocodeServer|1624 Fairview Rd.": {
+    "point": {
+      "x": -13249273.902387075,
+      "y": 4205285.797135953
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Harlandale/GeocodeServer|720 Pleasanton Rd.": {
+    "point": {
+      "x": -10965403.7108531,
+      "y": 3423833.747896773
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/LA_County/GeocodeServer|21380 Centre Pointe Parkway": {
+    "point": {
+      "x": -13192571.030231623,
+      "y": 4084042.3959250464
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:14Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/hayward/GeocodeServer|23515 Maud Avenue": {
+    "point": {
+      "x": -13586876.362638038,
+      "y": 4534367.178624008
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/hemet/GeocodeServer| 1791 W. Acacia Ave. 92545": {
+    "point": {
+      "x": -13023292.887047946,
+      "y": 3994366.6077018143
+    },
+    "score": 84.21,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/highlandparkISD/GeocodeServer|7015 Westchester Dr.": {
+    "point": {
+      "x": -10776576.24348342,
+      "y": 3875437.091989044
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:30Z"
+  },
+  "https://schoolsitelocator.com/server/rest/services/geocodeServices/hollister/GeocodeServer|1151 Buena Vista Road": {
+    "point": {
+      "x": -13516075.830659835,
+      "y": 4419190.348515393
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:36Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/joliet/GeocodeServer|420 N Raynor Ave.": {
+    "point": {
+      "x": -9807368.480615027,
+      "y": 5091068.338443458
+    },
+    "score": 96.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:41Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/jurupa/GeocodeServer|4850 PEDLEY RD, 92509": {
+    "point": {
+      "x": -13077295.960222792,
+      "y": 4028811.270438381
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:22:48Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Kalamazoo/GeocodeServer|3410 Laird Ave.": {
+    "point": {
+      "x": -9530967.388932437,
+      "y": 5199769.59753977
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:22:54Z"
+  },
+  "|240 Warren Ave, Kankakee": {
+    "point": {
+      "x": -9779093.30099097,
+      "y": 5029660.052421764
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:22:56Z"
+  },
+  "|601 Crawford St, Kelso": {
+    "point": {
+      "x": -13681825.571359891,
+      "y": 5804011.544600262
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:22:57Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/kenosha/GeocodeServer|3600 52ND ST, KENOSHA": {
+    "point": {
+      "x": -9779850.469054518,
+      "y": 5249550.308172905
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/keppel/GeocodeServer|34004 128th Street East": {
+    "point": {
+      "x": -13124629.579865346,
+      "y": 4096581.1521665254
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:07Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/kingscanyon/GeocodeServer|675 W. Manning Ave.": {
+    "point": {
+      "x": -13297677.509415329,
+      "y": 4384039.680608683
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:12Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/krum/GeocodeServer|304 N 3RD ST, 76249": {
+    "point": {
+      "x": -10824643.721308954,
+      "y": 3930385.023684685
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/kuna/GeocodeServer|711 E. Porter St.": {
+    "point": {
+      "x": -12958114.879910486,
+      "y": 5388006.232396325
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Riverside_County/GeocodeServer|545 Chaney St.": {
+    "point": {
+      "x": -13062710.093248608,
+      "y": 3985523.7022809647
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:26Z"
+  },
+  "|901 Triangle Dr Ponderay": {
+    "point": {
+      "x": -12973085.993837139,
+      "y": 6157627.135313081
+    },
+    "score": 99.35,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:23:29Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/LakeStevens/GeocodeServer|12309 22nd St.": {
+    "point": {
+      "x": -13588200.225680016,
+      "y": 6109755.811352658
+    },
+    "score": 99.06,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:35Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/lancaster/GeocodeServer|44711 North Cedar Ave": {
+    "point": {
+      "x": -13151180.99904509,
+      "y": 4122471.78680101
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:41Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/laramieWY/GeocodeServer|2810 House Ave.": {
+    "point": {
+      "x": -11668495.332653824,
+      "y": 5033730.539847918
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:47Z"
+  },
+  "|4161 W 147th St, Lawndale": {
+    "point": {
+      "x": -13174419.795167234,
+      "y": 4015159.8172382857
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:23:50Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/leecounty/GeocodeServer|2855 Colonial Blvd": {
+    "point": {
+      "x": -9111899.123505408,
+      "y": 3073515.2129876344
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:23:56Z"
+  },
+  "|2600 N Hand Ave": {
+    "point": {
+      "x": -9772407.365693811,
+      "y": 3621396.690195186
+    },
+    "score": 97.66,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:24:01Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/MaricopaCounty/GeocodeServer|19871 W Fremont Rd.": {
+    "point": {
+      "x": -12521914.100807538,
+      "y": 3945934.7079907916
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:24:06Z"
+  },
+  "|272 East Sagebrush Street": {
+    "point": {
+      "x": -12507399.407065181,
+      "y": 3960735.846619161
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:24:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/littlelakecity/GeocodeServer|10515 South Pioneer Blvd.": {
+    "point": {
+      "x": -13144810.029270029,
+      "y": 4020572.4585572868
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:13Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/littleton/GeocodeServer|1600 S. 107th Avenue": {
+    "point": {
+      "x": -12500033.87090618,
+      "y": 3952795.434894242
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:19Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/losgatos/GeocodeServer|16400 Blossom Hill Rd.": {
+    "point": {
+      "x": -13576144.27316964,
+      "y": 4471769.838745057
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/luciamar/GeocodeServer|602 Orchard St.": {
+    "point": {
+      "x": -13422488.386118462,
+      "y": 4179560.5072871037
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:26Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/lynwood/GeocodeServer|11321 Bullis Rd.": {
+    "point": {
+      "x": -13157949.201675015,
+      "y": 4018942.70054722
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/madera/GeocodeServer|1902 Howard Rd": {
+    "point": {
+      "x": -13367369.291198917,
+      "y": 4432512.650730114
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:36Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/MadisonStreets2025/GeocodeServer|211 Celtic Dr.": {
+    "point": {
+      "x": -9656403.456134543,
+      "y": 4121381.6067765965
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:40Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/magnolia/GeocodeServer|31141 Nichols Sawmill Road": {
+    "point": {
+      "x": -10659163.07300734,
+      "y": 3529118.431627311
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:45Z"
+  },
+  "|501 S James Ave, Maize": {
+    "point": {
+      "x": -10850246.900429027,
+      "y": 4547253.1013383875
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:24:47Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/manheim/GeocodeServer|261 White Oak Rd.": {
+    "point": {
+      "x": -8503452.611068103,
+      "y": 4891480.207653541
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:53Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/manteca/GeocodeServer|2271 W. Louise Ave.": {
+    "point": {
+      "x": -13498310.991376385,
+      "y": 4552898.686648111
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:24:58Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/collincounty/GeocodeServer|1904 Cooper St.": {
+    "point": {
+      "x": -10750202.376385065,
+      "y": 3933190.332666107
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:00Z"
+  },
+  "|206 W 6th St Mercedes TX": {
+    "point": {
+      "x": -10899374.169127077,
+      "y": 3017146.290917543
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:02Z"
+  },
+  "|14692 179th Avenue SE": {
+    "point": {
+      "x": -13580027.489096059,
+      "y": 6084290.89769222
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:04Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Monrovia/GeocodeServer|232 Jasmine Ave.": {
+    "point": {
+      "x": -13134975.130738966,
+      "y": 4048968.4505211427
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:10Z"
+  },
+  "|123 S. Montebello Blvd.": {
+    "point": {
+      "x": -13147800.34441044,
+      "y": 4030032.056149077
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:12Z"
+  },
+  "https://schoolsitelocator.com/server/rest/services/geocodeServices/MorenoValley/GeocodeServer|25201 JOHN F KENNEDY DR": {
+    "point": {
+      "x": -13049209.55686937,
+      "y": 4015628.576722634
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:15Z"
+  },
+  "|2585 S. Archibald Ave.": {
+    "point": {
+      "x": -13090294.524906382,
+      "y": 4032424.43980229
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:17Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/mtdiablo/GeocodeServer|1936 Carlotta Dr.": {
+    "point": {
+      "x": -13581577.944494698,
+      "y": 4577523.693312618
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:22Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/National/GeocodeServer|1500 N. Avenue": {
+    "point": {
+      "x": -13034428.24807395,
+      "y": 3852082.685532753
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:30Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/LA_County/GeocodeServer|25375 Orchard Village Road": {
+    "point": {
+      "x": -13196654.169011408,
+      "y": 4081189.016502471
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:39Z"
+  },
+  "|34200 Alvarado-Niles Rd": {
+    "point": {
+      "x": -13589102.370779693,
+      "y": 4522355.256828873
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:41Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Oceanside/GeocodeServer|1410 Laurel St.": {
+    "point": {
+      "x": -13066126.092014458,
+      "y": 3922993.802826447
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:47Z"
+  },
+  "|17200 Pinehurst Lane": {
+    "point": {
+      "x": -13138035.374082083,
+      "y": 3990241.0503149386
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:25:49Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/okaloosa_fl/GeocodeServer|120 Lowery Place": {
+    "point": {
+      "x": -9640980.237834562,
+      "y": 3555909.1765580135
+    },
+    "score": 99.06,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:25:54Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/OrangeCountyNC/GeocodeServer|200 E King St., North Carolina": {
+    "point": {
+      "x": -8804904.959123205,
+      "y": 4310992.860190761
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:00Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/orange/GeocodeServer|1401 N. Handy St.": {
+    "point": {
+      "x": -13116439.871665286,
+      "y": 4003374.695998075
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:05Z"
+  },
+  "|1051 S A St, Oxnard": {
+    "point": {
+      "x": -13266962.657749023,
+      "y": 4054413.210596105
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:07Z"
+  },
+  "|2700 Kearns Blvd  Park City, UT 84060": {
+    "point": {
+      "x": -12410771.76911464,
+      "y": 4963627.119962631
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:09Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ParkHill/GeocodeServer|7703 NW Barry Rd": {
+    "point": {
+      "x": -10538785.120726738,
+      "y": 4756635.842854533
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:14Z"
+  },
+  "|351 S Hudson Ave, Pasadena": {
+    "point": {
+      "x": -13150630.231305623,
+      "y": 4047488.9344195332
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:16Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/pasadenaTX/GeocodeServer|1515 Cherrybrook Lane": {
+    "point": {
+      "x": -10596614.371679472,
+      "y": 3462146.3256432633
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:22Z"
+  },
+  "|1006 Communy Avenue": {
+    "point": {
+      "x": -9857816.51678795,
+      "y": 3549762.3954092828
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:23Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Paulding/GeocodeServer|3236 Atlanta Highway": {
+    "point": {
+      "x": -9438615.849498115,
+      "y": 4016732.8549751206
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:29Z"
+  },
+  "|134 Yardley Avenue  Fallsington, PA 19054": {
+    "point": {
+      "x": -8328701.808287393,
+      "y": 4893482.218690131
+    },
+    "score": 99.9,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:31Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/peoria_IL/GeocodeServer|3202 N Wisconsin Ave.": {
+    "point": {
+      "x": -9972438.50716051,
+      "y": 4972027.73508435
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:32Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/peoria_az/GeocodeServer|6330 W Thunderbird Rd": {
+    "point": {
+      "x": -12489510.19574018,
+      "y": 3976768.8031922653
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:38Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/pinerichland/GeocodeServer|702 Warrendale Rd.": {
+    "point": {
+      "x": -8907459.932447853,
+      "y": 4962111.9776561
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:43Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/alamedaCounty/GeocodeServer|4665 Bernal Ave.": {
+    "point": {
+      "x": -13567083.06783156,
+      "y": 4530964.66464604
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:49Z"
+  },
+  "|20217 East Chandler Heights Road": {
+    "point": {
+      "x": -12428477.494183475,
+      "y": 3926350.9787139795
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:26:51Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ranchosantafe/GeocodeServer|5927 La Granada": {
+    "point": {
+      "x": -13047430.231240138,
+      "y": 3898146.1830111565
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:26:59Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/redlands/GeocodeServer|20 W. Lugonia Ave": {
+    "point": {
+      "x": -13044755.06223391,
+      "y": 4038289.1849933034
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:05Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/redoakisd/GeocodeServer|109 W Red Oak Rd": {
+    "point": {
+      "x": -10776238.11281936,
+      "y": 3831451.047628542
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:11Z"
+  },
+  "|500 S 1st Ave, Avenal": {
+    "point": {
+      "x": -13373723.744383074,
+      "y": 4301114.4186454965
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:27:12Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ReynoldsSD/GeocodeServer|1204 NE 201st Ave.": {
+    "point": {
+      "x": -13631777.627892382,
+      "y": 5705605.171206931
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/rialto/GeocodeServer|182 E Walnut Ave.": {
+    "point": {
+      "x": -13065457.316142442,
+      "y": 4046191.078062757
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:24Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/RichardsonISD/GeocodeServer|1600 APOLLO RD": {
+    "point": {
+      "x": -10763985.675115952,
+      "y": 3888894.6996772555
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:29Z"
+  },
+  "|24740 San Moritz Way, Crestline, CA 92325": {
+    "point": {
+      "x": -13053669.758243116,
+      "y": 4061544.4148609573
+    },
+    "score": 98.04,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:27:31Z"
+  },
+  "|155 Robbinsville-Edinburg Road": {
+    "point": {
+      "x": -8306350.919538368,
+      "y": 4900693.866598387
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:27:33Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Pleasanton/GeocodeServer|500A Forum Drive": {
+    "point": {
+      "x": -10213440.388214616,
+      "y": 4571996.027052281
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:27:38Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/SanJuan/GeocodeServer|3738 Walnut Ave.": {
+    "point": {
+      "x": -13508161.244572047,
+      "y": 4669253.798393379
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:46Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/sanLuis_Coastal/GeocodeServer|1500 Lizzie Street": {
+    "point": {
+      "x": -13430639.24870754,
+      "y": 4201948.500280438
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:47Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/sanmarcos/GeocodeServer|255 Pico Ave.": {
+    "point": {
+      "x": -13042773.665454403,
+      "y": 3914200.139956007
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:27:53Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/ContraCosta/GeocodeServer|699 Old Orchard Drive": {
+    "point": {
+      "x": -13578424.934423063,
+      "y": 4552935.986978554
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:27:59Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/SantaAna/GeocodeServer|1601 East Chestnut Avenue": {
+    "point": {
+      "x": -13118539.779127037,
+      "y": 3994299.9414650514
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:04Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/santabarbaracounty/GeocodeServer|4025 FOOTHILL RD": {
+    "point": {
+      "x": -13331145.529731749,
+      "y": 4089402.645365698
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:05Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/LA_County/GeocodeServer|24930 Avenue Stanford": {
+    "point": {
+      "x": -13199361.581243517,
+      "y": 4087909.719466675
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:11Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Scranton/GeocodeServer|425 N Washington Ave.": {
+    "point": {
+      "x": -8422474.084269779,
+      "y": 5073212.874972837
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:17Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/senecavalley/GeocodeServer|124 Seneca School Road": {
+    "point": {
+      "x": -8917700.999476934,
+      "y": 4984207.718439167
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:18Z"
+  },
+  "|480 James Ave Redwood City": {
+    "point": {
+      "x": -13607303.23834668,
+      "y": 4506808.385432108
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:28:20Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/sharyland/GeocodeServer|1106 N. Shary Rd., Mission": {
+    "point": {
+      "x": -10941053.128839532,
+      "y": 3025365.802819375
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:25Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Sherwood/GeocodeServer|21920 SW Sherwood Blvd.": {
+    "point": {
+      "x": -13674840.214158578,
+      "y": 5678613.100182497
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:28:32Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Snohomish/GeocodeServer|1406 Park Ave., 98290": {
+    "point": {
+      "x": -13590784.17770274,
+      "y": 6095071.350910298
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:37Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/solanabeach/GeocodeServer|1647 Highland Dr": {
+    "point": {
+      "x": -13051119.976759,
+      "y": 3894283.023546649
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:42Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Soquel/GeocodeServer|620 Monterey Ave.": {
+    "point": {
+      "x": -13575119.354618112,
+      "y": 4436121.396544954
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:47Z"
+  },
+  "|7362 EAST POINT DOUGLAS RD S": {
+    "point": {
+      "x": -10347845.907729667,
+      "y": 5594710.43240329
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:28:49Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/SouthWhittier/GeocodeServer|11200 Telechron Avenue": {
+    "point": {
+      "x": -13140077.653867872,
+      "y": 4019327.953537696
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:28:54Z"
+  },
+  "|100 N Danzler Rd.": {
+    "point": {
+      "x": -9142167.822454406,
+      "y": 4154564.7914828258
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:28:56Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/StLucieCnty/GeocodeServer|9461 Brandywine Lane": {
+    "point": {
+      "x": -8952192.76996418,
+      "y": 3162617.700782424
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:03Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/StocktonStreets/GeocodeServer|701 N Madison": {
+    "point": {
+      "x": -13502577.606078364,
+      "y": 4573643.890117734
+    },
+    "score": 97.59,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:08Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/SweetwaterCountyParcels/GeocodeServer|3550 Foothill Blvd.": {
+    "point": {
+      "x": -12161989.108743811,
+      "y": 5099451.673098103
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:12Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/sandiego/GeocodeServer|1130 Fifth Avenue": {
+    "point": {
+      "x": -13017720.97308541,
+      "y": 3849399.4367486807
+    },
+    "score": 77.64,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:18Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/temecula/GeocodeServer|41951 Moraga Rd.": {
+    "point": {
+      "x": -13040146.115844982,
+      "y": 3963295.093959938
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:20Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Torrance/GeocodeServer|2335 Plaza del Amo": {
+    "point": {
+      "x": -13171456.735924738,
+      "y": 4005760.497875398
+    },
+    "score": 88,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:25Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/TurlockUSD/GeocodeServer|1574 E Canal Drive": {
+    "point": {
+      "x": -13451056.62077603,
+      "y": 4508877.749117059
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:30Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/UnitedISD/GeocodeServer|201 Lindenwood Dr.": {
+    "point": {
+      "x": -11073837.68912582,
+      "y": 3195406.748006071
+    },
+    "score": 95.89,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:32Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/upland/GeocodeServer|390 North Euclid Avenue": {
+    "point": {
+      "x": -13096801.902629944,
+      "y": 4041995.970936393
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:37Z"
+  },
+  "|16350 Mojave Drive": {
+    "point": {
+      "x": -13058678.483003812,
+      "y": 4100121.8872220963
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:29:39Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Vista/GeocodeServer|1234 Arcadia Ave.": {
+    "point": {
+      "x": -13049107.209045967,
+      "y": 3925369.2580139968
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:44Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/WasatchSD/GeocodeServer|101 E. 200 North Heber City": {
+    "point": {
+      "x": -12402240.848109355,
+      "y": 4940421.62956745
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:29:50Z"
+  },
+  "|1583 Grand Ave, Windsor": {
+    "point": {
+      "x": -11680795.172160558,
+      "y": 4936598.099315409
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:29:52Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/WeldRE5J/GeocodeServer|110 S Centennial Dr.": {
+    "point": {
+      "x": -11670028.607867261,
+      "y": 4913944.054059177
+    },
+    "score": 97.66,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:29:58Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/westallegheny/GeocodeServer|205 West Allegheny Rd.": {
+    "point": {
+      "x": -8932252.344797757,
+      "y": 4931377.782884726
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:06Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/WestContraCosta/GeocodeServer|1108 Bissell Ave.": {
+    "point": {
+      "x": -13620905.562119083,
+      "y": 4570068.450874605
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:13Z"
+  },
+  "|830 Old Clairton Road": {
+    "point": {
+      "x": -8898778.038991725,
+      "y": 4909221.393128831
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:30:15Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/TarrantCounty2025/GeocodeServer|401 S Cherry Lane": {
+    "point": {
+      "x": -10848127.770714104,
+      "y": 3863340.5395262674
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:16Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/whittierUHSD/GeocodeServer|12417 Philadelphia St": {
+    "point": {
+      "x": -13140609.760141691,
+      "y": 4026011.2078727316
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:22Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/Willoughby_Eastlake/GeocodeServer|35353 Curtis Blvd.": {
+    "point": {
+      "x": -9065486.246222157,
+      "y": 5107012.2020946685
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:29Z"
+  },
+  "|107 First Street North, Yelm": {
+    "point": {
+      "x": -13648430.754339155,
+      "y": 5932689.431809165
+    },
+    "score": 100,
+    "source": "world",
+    "geocodedAt": "2026-12-21T18:30:30Z"
+  },
+  "https://www.schoolsitelocator.com/server/rest/services/geocodeServices/YucaipaCalimesa/GeocodeServer|12797 Third St.": {
+    "point": {
+      "x": -13029662.290519334,
+      "y": 4031707.698822851
+    },
+    "score": 100,
+    "source": "local",
+    "geocodedAt": "2026-12-21T18:30:35Z"
   }
 }
