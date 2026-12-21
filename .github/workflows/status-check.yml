@@ -1,0 +1,51 @@
+name: Status check
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may start runs a few minutes late)
+  workflow_dispatch:         # "Run workflow" button for manual tests
+
+permissions:
+  contents: write            # lets the job save the geocode cache back to the repo
+
+concurrency:
+  group: repo-state          # never runs at the same time as the nightly sweep
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run status check
+        run: |
+          python ssl_check.py > status.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("status.json"))
+          icon = {"operational": "🟢", "degraded": "🟡", "outage": "🔴"}
+          print(f"### Status at {r['checkedAt']}")
+          for comp, st in r["summary"].items():
+              print(f"- {icon.get(st, '⚪')} **{comp}**: {st}")
+          bad = [c for c in r["checks"] if c["status"] in ("degraded", "outage")]
+          for c in bad:
+              name = c.get("service") or c.get("app", "")
+              print(f"  - {c['component']} {name}: {c['status']} {c.get('detail', '')}")
+          PY
+
+      - name: Save cache if it changed
+        run: |
+          git config user.name "status-bot"
+          git config user.email "status-bot@users.noreply.github.com"
+          git add ssl_check_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update geocode cache"
+            git pull --rebase
+            git push
+          fi
