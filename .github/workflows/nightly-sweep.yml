@@ -28,6 +28,22 @@ jobs:
           python sweep.py | tee sweep_summary.txt
           { echo '```'; cat sweep_summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Email the morning summary
+        env:
+          AGOL_USERNAME: ${{ secrets.AGOL_USERNAME }}
+          AGOL_PASSWORD: ${{ secrets.AGOL_PASSWORD }}
+          EMAIL_WEBHOOK_URL: ${{ secrets.EMAIL_WEBHOOK_URL }}
+        run: python morning_summary.py sweep_report.json
+
+      - name: Email if the sweep failed
+        if: failure()
+        env:
+          EMAIL_WEBHOOK_URL: ${{ secrets.EMAIL_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          python notify.py "⚠️ SchoolSite Locator nightly sweep failed"
+          "<p>The nightly sweep didn't finish. <a href=\"$RUN_URL\">View the run</a>.</p>"
+
       - name: Keep full report for 30 days
         uses: actions/upload-artifact@v4
         with:
