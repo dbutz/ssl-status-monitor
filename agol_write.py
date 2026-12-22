@@ -190,6 +190,11 @@ def update_current(url, token, comps, now):
                "last_ms": c["ms"], "last_checked": ts(now), "detail": c["detail"]}
         if write_app:
             row["test_app"] = c.get("test_app")
+        if is_summary(cid):
+            # Summary rows have no response time of their own, so last_ms holds the
+            # check time in minutes since 1970. The dashboard tiles read it as a
+            # number (date statistics don't work there) to spot stale data.
+            row["last_ms"] = int(now.timestamp() // 60)
         if old is None or old["status"] != c["status"]:
             row["status_since"] = ts(now)
         if old is None:
