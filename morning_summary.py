@@ -60,11 +60,28 @@ def status_section(now):
     rows = aw.query(tables["daily_uptime"], token, f"day = {aw.sql_time(yesterday)}")
     summary = [r for r in rows if r["component_id"].startswith(("group:", "overall:"))]
     parts = [r for r in rows if not r["component_id"].startswith(("group:", "overall:"))]
+    week_start = yesterday - timedelta(days=7)
+    week = [r for r in aw.query(tables["daily_uptime"], token,
+                                f"day >= {aw.sql_time(week_start)} AND "
+                                f"day < {aw.sql_time(yesterday)}")
+            if not r["component_id"].startswith(("group:", "overall:"))]
 
     def weighted_ms(members):
         pairs = [(r["avg_ms"], r["checks"]) for r in members if r.get("avg_ms") and r.get("checks")]
         total = sum(n for _, n in pairs)
         return round(sum(ms * n for ms, n in pairs) / total) if total else None
+
+    def compare(ms, base):
+        """'515 ms' vs 7-day baseline -> '480 ms (▲ 7%)'; arrows show slower/faster."""
+        if not base:
+            return "not enough history"
+        if not ms:
+            return f"{base} ms"
+        change = round(100 * (ms - base) / base)
+        if abs(change) < 5:
+            return f"{base} ms (about the same)"
+        arrow = "▲ slower" if change > 0 else "▼ faster"
+        return f"{base} ms ({arrow} {abs(change)}%)"
 
     summary.sort(key=lambda r: (r["component_id"] != "overall:all", r["display_name"]))
     html = f"<h3 style='margin:16px 0 4px'>Uptime for {yesterday:%A, %b %d}</h3>"
@@ -72,14 +89,17 @@ def status_section(now):
         table_rows = []
         for r in summary:
             if r["component_id"] == "overall:all":
-                name, ms = "Overall", None   # mixes map draws, lookups and page loads
-            else:
-                name = r["display_name"]
-                ms = weighted_ms([p for p in parts if p["group_name"] == name])
+                # mixes map draws, lookups and page loads, so no response time
+                table_rows.append(["Overall", f"{r['uptime_pct']:.2f}%", r["checks"],
+                                   r["degraded"], r["outage"], "", ""])
+                continue
+            name = r["display_name"]
+            ms = weighted_ms([p for p in parts if p["group_name"] == name])
+            base = weighted_ms([w for w in week if w["group_name"] == name])
             table_rows.append([name, f"{r['uptime_pct']:.2f}%", r["checks"], r["degraded"],
-                               r["outage"], f"{ms} ms" if ms else ""])
-        html += notify.table(["", "Uptime", "Checks", "Degraded", "Outage", "Avg response"],
-                             table_rows)
+                               r["outage"], f"{ms} ms" if ms else "", compare(ms, base)])
+        html += notify.table(["", "Uptime", "Checks", "Degraded", "Outage", "Avg response",
+                              "Previous 7-day avg"], table_rows)
     else:
         html += "<p>No uptime data for yesterday.</p>"
 
@@ -96,11 +116,14 @@ def status_section(now):
         html += ("<p style='margin:10px 0 2px'><b>Components with slow or failed checks</b> "
                  "(degraded = slower than 3 seconds; each check covers about 5 minutes)</p>"
                  + notify.table(["Component", "Group", "Test app", "Degraded", "Outage",
-                                 "Avg response"],
+                                 "Avg response", "Previous 7-day avg"],
                                 [[r["display_name"], r["group_name"],
                                   apps.get(r["component_id"]) or "",
                                   r.get("degraded") or 0, r.get("outage") or 0,
-                                  f"{r['avg_ms']} ms" if r.get("avg_ms") else ""]
+                                  f"{r['avg_ms']} ms" if r.get("avg_ms") else "",
+                                  compare(r.get("avg_ms"),
+                                          weighted_ms([w for w in week
+                                                       if w["component_id"] == r["component_id"]]))]
                                  for r in trouble]))
 
     since = now - timedelta(hours=24)
