@@ -26,6 +26,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import notify
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "ssl_status_agol.json")
 TOKEN_URL = "https://www.arcgis.com/sharing/rest/generateToken"
@@ -181,7 +183,7 @@ def update_current(url, token, comps, now):
 
 def update_incidents(url, token, comps, previous, now):
     open_rows = {r["component_id"]: r for r in query(url, token, "ended IS NULL")}
-    adds, updates = [], []
+    adds, updates, events = [], [], []
     for cid, c in comps.items():
         if is_summary(cid):
             continue  # incidents are recorded per component only
@@ -192,15 +194,49 @@ def update_incidents(url, token, comps, previous, now):
             adds.append({"component_id": cid, "group_name": c["group_name"],
                          "display_name": c["display_name"], "status": c["status"],
                          "started": ts(now - timedelta(minutes=5)), "detail": c["detail"]})
+            events.append(("down", c, None))
         elif bad_now and inc and c["status"] == "outage" and inc["status"] != "outage":
             updates.append({"OBJECTID": inc["OBJECTID"], "status": "outage",
                             "detail": c["detail"]})
+            events.append(("worse", c, None))
         elif not bad_now and inc:
             minutes = round((ts(now) - inc["started"]) / 60000, 1)
             updates.append({"OBJECTID": inc["OBJECTID"], "ended": ts(now),
                             "duration_min": minutes})
+            events.append(("up", {**c, "status": inc["status"]}, minutes))
     apply_edits(url, token, adds, updates)
-    return adds, updates
+    return adds, updates, events
+
+
+def alert(events, now):
+    """One email per run that opened, worsened or closed incidents."""
+    if not events:
+        return
+    down = [e for e in events if e[0] in ("down", "worse")]
+    up = [e for e in events if e[0] == "up"]
+    if down and not up:
+        worst = "outage" if any(c["status"] == "outage" for _, c, _ in down) else "degraded"
+        subject = (f"🔴 SchoolSite Locator: {len(down)} component(s) "
+                   f"{'down' if worst == 'outage' else 'degraded'}")
+    elif up and not down:
+        subject = f"✅ SchoolSite Locator: {len(up)} component(s) recovered"
+    else:
+        subject = "🟡 SchoolSite Locator: status changes"
+    local = now.astimezone(LOCAL_TZ).strftime("%b %d, %Y %I:%M %p %Z")
+    body = f"<p>Status changes detected at <b>{local}</b>.</p>"
+    if down:
+        body += "<h3 style='margin:12px 0 4px'>Problems</h3>" + notify.table(
+            ["Component", "Group", "Status", "Detail"],
+            [[c["display_name"], c["group_name"], c["status"].title(), c["detail"] or ""]
+             for _, c, _ in down])
+    if up:
+        body += "<h3 style='margin:12px 0 4px'>Recovered</h3>" + notify.table(
+            ["Component", "Group", "Was", "Lasted"],
+            [[c["display_name"], c["group_name"], c["status"].title(), f"{m:g} min"]
+             for _, c, m in up])
+    body += ("<p>An incident opens after two failed checks in a row, so brief blips "
+             "don't trigger an email.</p>")
+    notify.send(subject, body)
 
 
 def update_daily(url, token, comps, now):
@@ -258,9 +294,11 @@ def main(status_file):
     token = get_token()
 
     previous = update_current(tables["current_status"], token, comps, now)
-    opened, changed = update_incidents(tables["incidents"], token, comps, previous, now)
+    opened, changed, events = update_incidents(tables["incidents"], token, comps, previous, now)
     update_daily(tables["daily_uptime"], token, comps, now)
     update_response_times(tables["response_times"], token, comps, now)
+
+    alert(events, now)
 
     bad = [cid for cid, c in comps.items() if c["status"] != OK and not is_summary(cid)]
     print(f"Wrote {len(comps)} components; not operational: {bad or 'none'}; "
