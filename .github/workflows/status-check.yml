@@ -5,6 +5,7 @@ name: Status check
 # queues the next run. The concurrency rule holds that next run until this one
 # finishes, so checks continue back to back without relying on the schedule.
 # The 15-minute schedule is only a backup to restart the chain if it breaks.
+# It also starts the nightly sweep once a day after 11:00 UTC (3 AM Pacific).
 # To stop monitoring: Actions > Status check > "..." > Disable workflow.
 
 on:
@@ -29,6 +30,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run status-check.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+
+      - name: Start the nightly sweep if it hasn't run today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub's scheduler isn't reliable for this repo, so the relay also
+          # starts the nightly sweep: once per day, after 11:00 UTC (3 AM Pacific).
+          today=$(date -u +%Y-%m-%d)
+          if [ "$(date -u +%H)" -ge 11 ]; then
+            ran=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow nightly-sweep.yml \
+                  --created ">=$today" --json databaseId --jq 'length')
+            if [ "$ran" = "0" ]; then
+              gh workflow run nightly-sweep.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+              echo "Started today's nightly sweep."
+            else
+              echo "Nightly sweep already ran today."
+            fi
+          fi
 
       - uses: actions/checkout@v4
 
