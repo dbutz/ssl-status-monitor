@@ -191,10 +191,11 @@ def update_current(url, token, comps, now):
         if write_app:
             row["test_app"] = c.get("test_app")
         if is_summary(cid):
-            # Summary rows have no response time of their own, so last_ms holds the
-            # check time in minutes since 1970. The dashboard tiles read it as a
-            # number (date statistics don't work there) to spot stale data.
-            row["last_ms"] = int(now.timestamp() // 60)
+            # Summary rows have no response time of their own, so last_ms carries a
+            # code the dashboard tiles can read with a single statistic (their
+            # indicators only return one): minutes since 1970 * 10 + severity.
+            # e.g. 299662730 = checked at minute 29966273, severity 0 (operational).
+            row["last_ms"] = int(now.timestamp() // 60) * 10 + c["severity"]
         if old is None or old["status"] != c["status"]:
             row["status_since"] = ts(now)
         if old is None:
