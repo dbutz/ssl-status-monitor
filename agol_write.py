@@ -131,7 +131,8 @@ def components(results):
                     "group_name": GROUPS[c["component"]],
                     "display_name": DISPLAY_NAMES.get(c["service"], c["service"]),
                     "status": c["status"], "severity": SEVERITY.get(c["status"], 2),
-                    "ms": c.get("ms"), "detail": (c.get("detail") or "")[:255]}
+                    "ms": c.get("ms"), "detail": (c.get("detail") or "")[:255],
+                    "test_app": test_app(c)}
     if not out:
         return out
 
@@ -154,6 +155,22 @@ def components(results):
     return out
 
 
+def test_app(check):
+    """Which representative app a check used, e.g. 'peoriapublicschools (widget_55)'."""
+    app = (check.get("app") or "").rstrip("/").rsplit("/", 1)[-1]
+    if not app:
+        return None
+    return f"{app} ({check['widgetId']})" if check.get("widgetId") else app
+
+
+def has_field(url, token, name, _cache={}):
+    """True if the table has this field (checked once per run)."""
+    if url not in _cache:
+        info = post(url, {"token": token})
+        _cache[url] = {f["name"] for f in info.get("fields", [])}
+    return name in _cache[url]
+
+
 def is_summary(cid):
     return cid.startswith(("group:", "overall:"))
 
@@ -162,6 +179,7 @@ def is_summary(cid):
 
 def update_current(url, token, comps, now):
     existing = {r["component_id"]: r for r in query(url, token)}
+    write_app = has_field(url, token, "test_app")   # added by setup_admin_view.py
     adds, updates, previous = [], [], {}
     for cid, c in comps.items():
         old = existing.get(cid)
@@ -170,6 +188,8 @@ def update_current(url, token, comps, now):
                "display_name": c["display_name"], "status": c["status"],
                "severity": c["severity"],
                "last_ms": c["ms"], "last_checked": ts(now), "detail": c["detail"]}
+        if write_app:
+            row["test_app"] = c.get("test_app")
         if old is None or old["status"] != c["status"]:
             row["status_since"] = ts(now)
         if old is None:
