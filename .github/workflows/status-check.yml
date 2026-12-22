@@ -66,6 +66,9 @@ jobs:
           for i in $(seq 1 "$ROUNDS"); do
             start=$(date +%s)
             echo "=== Round $i of $ROUNDS at $(date -u +%H:%M:%S) UTC ==="
+            # pick up script changes pushed since this run started
+            git fetch --quiet origin "$GITHUB_REF_NAME" && git reset --quiet --hard FETCH_HEAD \
+              || echo "::warning::Couldn't refresh code in round $i; using the previous version"
             if python ssl_check.py > status.json; then
               python agol_write.py status.json || echo "::warning::Write to ArcGIS Online failed in round $i"
               python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
