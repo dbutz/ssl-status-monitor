@@ -14,7 +14,7 @@
       "response_times": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/2",
       "incidents": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Public/FeatureServer/3"
     },
-    "adminViewItemId": "400445c05142491ca61a45c1c0198b08",
+    "adminViewItemId": "a212e2f781554ec4b1cbafd5ce18dd00",
     "adminTables": {
       "current_status": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Admin/FeatureServer/0",
       "daily_uptime": "https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/SSL_Status_Admin/FeatureServer/1",

@@ -203,6 +203,7 @@ def update_current(url, token, comps, now):
 
 def update_incidents(url, token, comps, previous, now):
     open_rows = {r["component_id"]: r for r in query(url, token, "ended IS NULL")}
+    write_app = has_field(url, token, "test_app")   # added by recreate_admin_view.py
     adds, updates, events = [], [], []
     for cid, c in comps.items():
         if is_summary(cid):
@@ -214,6 +215,8 @@ def update_incidents(url, token, comps, previous, now):
             adds.append({"component_id": cid, "group_name": c["group_name"],
                          "display_name": c["display_name"], "status": c["status"],
                          "started": ts(now - timedelta(minutes=5)), "detail": c["detail"]})
+            if write_app:
+                adds[-1]["test_app"] = c.get("test_app")
             events.append(("down", c, None))
         elif bad_now and inc and c["status"] == "outage" and inc["status"] != "outage":
             updates.append({"OBJECTID": inc["OBJECTID"], "status": "outage",
