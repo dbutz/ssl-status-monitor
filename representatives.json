@@ -3,77 +3,77 @@
     "app": "https://www.schoolsitelocator.com/apps/beaverton/",
     "widgetId": "widget_105",
     "districtCode": "beaverton",
-    "ms": 504,
+    "ms": 357,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_rivKernCounty": {
     "app": "https://www.schoolsitelocator.com/apps/fairfax/",
     "widgetId": "widget_44",
     "districtCode": "fairfax",
-    "ms": 395,
+    "ms": 252,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_texas": {
     "app": "https://www.schoolsitelocator.com/apps/fortworth/",
     "widgetId": "widget_105",
     "districtCode": "fortworth_2627",
-    "ms": 445,
+    "ms": 323,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_CC": {
     "app": "https://www.schoolsitelocator.com/apps/columbia/",
     "widgetId": "widget_120",
     "districtCode": "columbiaELL",
-    "ms": 479,
+    "ms": 331,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_DE": {
     "app": "https://www.schoolsitelocator.com/apps/dalton/",
     "widgetId": "widget_105",
     "districtCode": "daltoncity2728",
-    "ms": 453,
+    "ms": 317,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_FH": {
     "app": "https://www.schoolsitelocator.com/apps/fayette/",
     "widgetId": "widget_105",
     "districtCode": "fayette2728",
-    "ms": 450,
+    "ms": 304,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_IM": {
     "app": "https://www.schoolsitelocator.com/apps/lennox/",
     "widgetId": "widget_44",
     "districtCode": "lennox2526",
-    "ms": 571,
+    "ms": 463,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_NR": {
     "app": "https://www.schoolsitelocator.com/apps/newark/",
     "widgetId": "widget_44",
     "districtCode": "newark",
-    "ms": 556,
+    "ms": 470,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_SS": {
     "app": "https://www.schoolsitelocator.com/apps/shelbycounty/",
     "widgetId": "widget_105",
     "districtCode": "shelbycounty2627",
-    "ms": 479,
+    "ms": 383,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_TZ": {
     "app": "https://www.schoolsitelocator.com/apps/widefield/",
     "widgetId": "widget_105",
     "districtCode": "widefield",
-    "ms": 462,
+    "ms": 346,
     "chosenAt": "2026-12-15T05:03:08Z"
   },
   "ssl_Demo": {
     "app": "https://www.schoolsitelocator.com/apps/sample/",
     "widgetId": "widget_44",
     "districtCode": "demo",
-    "ms": 351,
+    "ms": 224,
     "chosenAt": "2026-12-15T05:03:08Z"
   }
 }
